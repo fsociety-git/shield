@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Shield inherits amansploit's palette exactly, so the tool reads as part of the
+   same body of work. It applies it more calmly: fewer glows, more whitespace,
+   larger type, and monospace reserved for case IDs and hashes. The audience here
+   is a frightened person on a phone, not a security buyer browsing a portfolio. */
+@theme {
+  --color-void:   #070a0e;
+  --color-panel:  #0c1117;
+  --color-panel2: #101823;
+  --color-line:   #1c2733;
+  --color-ink:    #e8eef4;
+  --color-dim:    #8a99a8;
+  --color-acid:   #2de0b3;
+  --color-alarm:  #ff6b6b;
+  --color-warn:   #f5c451;
+  --font-display: "Space Grotesk", "Arial", sans-serif;
+  --font-body:    "Inter", "Arial", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { background: var(--color-void); -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: rgba(45,224,179,.25); color: #fff; }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--color-acid);
+}
+.card {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(16,24,35,.72), rgba(12,17,23,.9));
+  border-radius: .75rem;
+}
+
+/* Every interactive target is at least 48px. Users are panicking, one-handed,
+   and often on a cracked screen. WCAG's 44px is a floor, not a goal. */
+.tap { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

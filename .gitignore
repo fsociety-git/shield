@@ -42,3 +42,5 @@ next-env.d.ts
 
 # keep the documented template in the repo
 !.env.example
+_to_delete/
+*.tar.gz
